@@ -42,5 +42,7 @@ read GUESS
 ((TRIES++))
 done
 
-
 echo "You guessed it in $TRIES tries. The secret number was $SECRET_NUMBER. Nice job!"
+
+USER_ID=$($PSQL "SELECT user_id FROM users WHERE username='$USERNAME';")
+$PSQL "INSERT INTO games(user_id, guesses) VALUES ($USER_ID, $TRIES);" >/dev/null
