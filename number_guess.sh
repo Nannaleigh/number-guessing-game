@@ -6,22 +6,27 @@ PSQL="psql --username=freecodecamp --dbname=number_guess -t --no-align -c"
 echo "Enter your username:"
 read USERNAME
 
-USER_SEARCH = echo $($PSQL "SELECT username FROM users WHERE username = $USERNAME;")
+USER_SEARCH=$($PSQL "SELECT username FROM users WHERE username = $USERNAME;")
 
 
-#if user not found
-if [[ -z !$USER_SEARCH  ]] 
+#if user found
+if [[ -z $USER_SEARCH  ]] 
 then
-GAMES_PLAYED = echo $($PSQL "SELECT COUNT(*) FROM games JOIN users ON games.user_id = users.user_id WHERE username=$USERNAME")
+#if not found
 echo "Welcome, $USERNAME! It looks like this is your first time here!"
 #insert into database
-$($PSQL "INSERT INTO users (username) VALUES($USERNAME);")
+$PSQL "INSERT INTO users (username) VALUES('$USERNAME');"
+else
+#if found
+GAMES_PLAYED=$($PSQL "SELECT COUNT(*) FROM games JOIN users ON games.user_id = users.user_id WHERE username=$USERNAME")
+BEST_GAME=$($PSQL "SELECT MIN(guesses) FROM games JOIN users ON games.user_id = users.user_id WHERE username=$USERNAME")
+echo "Welcome back $USERNAME! You have played $GAMES_PLAYED games,
+    and your best game took $BEST_GAME guesses."
 fi
 
-#user found - welcome back
 
-    #print "Welcome back <username>! You have played <games_played> games,
-    #and your best game took <best_game> guesses."
+
+  
 
 
     echo $(( RANDOM % 1000 + 1 ))
